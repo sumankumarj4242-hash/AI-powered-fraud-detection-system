@@ -1,0 +1,17 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Logs, Runtime DB & Archives
+*.log
+*.zip
+data/db.json
+out/
+data/
+# Ignore compiled java files
+backend/out/
+*.class
