@@ -3,7 +3,7 @@ FROM eclipse-temurin:21-jdk
 WORKDIR /app
 
 COPY backend/src ./src
-COPY frontend/web ./web
+COPY frontend/web ./frontend/web
 COPY data ./data
 
 RUN mkdir -p out && javac -encoding UTF-8 -d out src/com/kavach/*.java
