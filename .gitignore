@@ -11,7 +11,8 @@ desktop.ini
 *.zip
 data/db.json
 out/
-data/
+data/*
+!data/db.json
 # Ignore compiled java files
 backend/out/
 *.class
