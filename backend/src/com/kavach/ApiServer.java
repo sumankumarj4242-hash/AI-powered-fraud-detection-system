@@ -28,7 +28,9 @@ public class ApiServer {
 
     /** Listens on this computer only. Port 0 picks a free port. Returns the port used. */
     public int start(int port) throws IOException {
-        server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
+       server = HttpServer.create(
+    new InetSocketAddress("0.0.0.0", port), 0
+);
         server.createContext("/", this::handle);
         server.setExecutor(Executors.newFixedThreadPool(8));
         server.start();
