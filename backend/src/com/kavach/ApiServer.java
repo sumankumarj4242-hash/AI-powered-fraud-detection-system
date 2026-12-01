@@ -47,9 +47,14 @@ public class ApiServer {
             try {
                 // Rejects requests addressed to any other host name (DNS rebinding).
                 String host = ex.getRequestHeaders().getFirst("Host");
-                if (host == null || !host.matches("(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?")) {
-                    error(ex, 403, "Forbidden host");
-                } else if (ex.getRequestURI().getPath().startsWith("/api/")) {
+boolean allowedHost = host != null &&
+    (host.equalsIgnoreCase("kavach-fraud-guard.onrender.com") ||
+     host.matches("(?i)(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?"));
+
+if (!allowedHost) {
+    error(ex, 403, "Forbidden host");
+    return;
+} else if (ex.getRequestURI().getPath().startsWith("/api/")) {
                     api(ex);
                 } else {
                     file(ex);
